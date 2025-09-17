@@ -1,7 +1,7 @@
 
 
 let selectedAlgorithm = 'svm';
-let server = 'http://127.0.0.1:5001'; // change if needed
+let server = 'http://ec2-16-171-182-21.eu-north-1.compute.amazonaws.com:5001'; // change if needed
 let lastRun = null;
 
 async function uploadCSV(inputEl, logElId='log'){
