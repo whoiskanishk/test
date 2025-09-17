@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modeling</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="header"><h1>Modeling — Train SVM & Random Forest</h1></div>
+<div class="container">
+  <div class="grid two">
+    <div class="card">
+      <h2>⚙️ Train</h2>
+      <div class="grid two">
+        <button class="btn" onclick="train('svm',0)">Train SVM</button>
+        <button class="btn" onclick="train('rf',0)">Train Random Forest</button>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn secondary" onclick="train('svm',10)">SVM (10-fold CV)</button>
+        <button class="btn secondary" onclick="train('rf',10)">RF (10-fold CV)</button>
+      </div>
+      <div style="margin-top:12px">
+        <a class="btn" href="evaluation.html">Next: Evaluation</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Console</h3>
+      <div id="log" class="code" style="height:220px"></div>
+    </div>
+  </div>
+</div>
+<footer>v1 • modeling</footer>
+<!-- app.js (inline OK or separate) -->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body></html>

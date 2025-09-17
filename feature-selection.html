@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Feature Selection</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="header"><h1>Feature Selection — Info Gain / Mutual Information</h1></div>
+<div class="container">
+  <div class="grid two">
+    <div class="card">
+      <h2>🎯 Select Top-K</h2>
+      <label class="label">K (features)</label>
+      <input class="input" id="k" type="number" min="5" value="20">
+      <div style="margin-top:12px">
+        <button class="btn" onclick="selectFeatures(parseInt(document.getElementById('k').value), 'log')">Run Selection</button>
+        <a class="btn secondary" href="modeling.html">Next: Modeling</a>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Top Features</h3>
+      <ul id="topFeatures"></ul>
+      <div id="log" class="code" style="height:160px"></div>
+    </div>
+  </div>
+</div>
+<footer>v1 • selection</footer>
+<!-- app.js (inline OK or separate) -->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body></html>

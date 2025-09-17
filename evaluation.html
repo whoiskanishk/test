@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evaluation</title><link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="header"><h1>Evaluation — Metrics & ROC</h1></div>
+<div class="container">
+  <div class="grid two">
+    <div class="card">
+      <h2>📊 Metrics</h2>
+      <button class="btn" onclick="eevaluate('latest')">Evaluate Last Run</button>
+      <div id="log" class="code" style="height:120px;margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <h2>🧭 Next</h2>
+      <p>View charts and feature importance for interpretability.</p>
+      <a class="btn" href="visualization.html">Go to Visualizations</a>
+    </div>
+  </div>
+</div>
+<footer>v1 • evaluation</footer>
+<!-- app.js (inline OK or separate) -->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body></html>

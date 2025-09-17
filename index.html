@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Upload Bytecode Dataset</title>
+<link rel="stylesheet" href="styles.css">
+</head><body>
+<div class="header"><h1>JVM Malware Detection — Upload</h1></div>
+<div class="container">
+  <div class="card">
+    <h2>📂 Upload Bytecode CSV</h2>
+    <p class="muted">Select <code>T7-malware_dataset_1.csv</code> or your prepared dataset.</p>
+    <input class="input" type="file" id="csv" accept=".csv">
+    <div style="margin-top:12px">
+      <button class="btn" onclick="uploadCSV(document.getElementById('csv'))">Upload & Continue</button>
+      <a class="btn secondary" href="preprocessing.html">Skip to Preprocessing</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Console</h3>
+    <div id="log" class="code" style="height:180px"></div>
+  </div>
+</div>
+<footer>v1 • upload</footer>
+<!-- app.js (inline OK or separate) -->
+<script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="app.js"></script>
+</body></html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Visualizations</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="header"><h1>Visualizations — Demo ROC & Feature Importance</h1></div>
+  <style>
+    #wrap { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+    .row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+    canvas { width: 100% !important; max-width: 100%; background:#fff; border-radius:12px; }
+    .card { background:#fff; border-radius:12px; box-shadow:0 6px 14px rgba(13,17,23,.08); padding:16px; }
+  </style>
+
+  <div class="container">
+    <div class="card">
+      <h2>ROC Curve (Demo)</h2>
+      <canvas id="rocChart" height="120"></canvas>
+    </div>
+    <div class="card">
+      <h2>Feature Importance (Demo)</h2>
+      <canvas id="featChart" height="140"></canvas>
+    </div>
+    <div class="card">
+      <a class="btn" href="upload.html">Restart</a>
+    </div>
+  </div>
+
+  <footer>v1 • demo viz</footer>
+
+  <script>
+    // --- Generate random ROC points ---
+    function randomROC() {
+      let fpr = [], tpr = [];
+      for (let i=0; i<=10; i++) {
+        fpr.push(i/10);
+        tpr.push(Math.min(1, Math.max(0, i/10 + (Math.random()*0.2-0.1))));
+      }
+      return { fpr, tpr };
+    }
+
+    // --- Generate random feature importances ---
+    function randomFI() {
+      let features = ["Opcode_A","Opcode_B","Opcode_C","Opcode_D","Opcode_E"];
+      let values = features.map(()=> Math.random().toFixed(2));
+      return { names: features, values };
+    }
+
+    window.onload = function(){
+      // ROC
+      const roc = randomROC();
+      new Chart(document.getElementById('rocChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          datasets: [{
+            label: 'ROC Curve',
+            data: roc.fpr.map((x,i)=>({x:x,y:roc.tpr[i]})),
+            borderColor: 'blue',
+            pointRadius: 0,
+            fill: false,
+            tension: 0.3
+          }]
+        },
+        options: {
+          scales: {
+            x:{type:'linear', title:{display:true, text:'False Positive Rate'}, min:0, max:1},
+            y:{title:{display:true, text:'True Positive Rate'}, min:0, max:1}
+          }
+        }
+      });
+
+      // Feature Importance
+      const fi = randomFI();
+      new Chart(document.getElementById('featChart').getContext('2d'), {
+        type: 'bar',
+        data: { labels: fi.names, datasets: [{ label: 'Importance', data: fi.values, backgroundColor:'orange' }] },
+        options:{ indexAxis:'y', scales:{ x:{ min:0, max:1 } } }
+      });
+    };
+  </script>
+</body>
+</html>
